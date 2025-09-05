@@ -1,0 +1,1 @@
+{"name":"Local: duplicate","url":"/home/habibul-bashar/Documents/Basic Data Structures/practice problems/duplicate.cpp","tests":[{"id":1734372164143,"input":"1 2 4 5 6 7 8 -1","output":"NO"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/habibul-bashar/Documents/Basic Data Structures/practice problems/duplicate.cpp","group":"local","local":true}

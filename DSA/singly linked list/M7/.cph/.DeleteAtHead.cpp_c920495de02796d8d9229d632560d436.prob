@@ -1,0 +1,1 @@
+{"name":"Local: DeleteAtHead","url":"/home/habibul-bashar/Documents/Basic Data Structures/M7/DeleteAtHead.cpp","tests":[{"id":1734499675381,"input":"1 2 3 4 5 67 8 -1","output":"3 4 5 67 8"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/habibul-bashar/Documents/Basic Data Structures/M7/DeleteAtHead.cpp","group":"local","local":true}

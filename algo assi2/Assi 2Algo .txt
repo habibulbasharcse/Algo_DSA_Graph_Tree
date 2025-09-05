@@ -1,0 +1,302 @@
+Q :Water
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void findMaxWater(vector<int>& heights) {
+    int n = heights.size();
+    int left = 0, right = n - 1;
+    int maxHeight = 0, maxWidth = 0;
+    int index1 = 0, index2 = 0;
+
+    while (left < right) {
+        int minHeight = min(heights[left], heights[right]);
+        int width = right - left;
+
+        if (minHeight > maxHeight || (minHeight == maxHeight && width > maxWidth)) {
+            maxHeight = minHeight;
+            maxWidth = width;
+            index1 = left;
+            index2 = right;
+        }
+
+        if (heights[left] < heights[right]) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+
+    cout << index1 << " " << index2 << endl;
+}
+
+int main() {
+    int T;
+    cin >> T;
+
+    while (T--) {
+        int N;
+        cin >> N;
+        vector<int> heights(N);
+
+        for (int i = 0; i < N; i++) {
+            cin >> heights[i];
+        }
+
+        findMaxWater(heights);
+    }
+
+    return 0;
+}
+
+Q: Shortest Distance
+
+#include <bits/stdc++.h>
+using namespace std;
+
+#define INF LLONG_MAX
+
+int main() {
+    int N, E;
+    cin >> N >> E;
+
+    vector<vector<long long>> dist(N + 1, vector<long long>(N + 1, INF));
+
+    for (int i = 1; i <= N; i++) 
+        dist[i][i] = 0;
+
+    for (int i = 0; i < E; i++) {
+        int A, B;
+        long long W;
+        cin >> A >> B >> W;
+        dist[A][B] = min(dist[A][B], W);
+    }
+
+    for (int k = 1; k <= N; k++) {
+        for (int i = 1; i <= N; i++) {
+            for (int j = 1; j <= N; j++) {
+                if (dist[i][k] != INF && dist[k][j] != INF) {
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+                }
+            }
+        }
+    }
+
+    int Q;
+    cin >> Q;
+
+    while (Q--) {
+        int X, Y;
+        cin >> X >> Y;
+
+        if (dist[X][Y] == INF)
+            cout << -1 << "\n";
+        else
+            cout << dist[X][Y] << "\n";
+    }
+
+    return 0;
+}
+
+Q : Can Go Again?
+
+#include <bits/stdc++.h>
+using namespace std;
+
+class Edge {
+public:
+    int a, b, c;
+    
+    Edge(int a, int b, int c) {
+        this->a = a;
+        this->b = b;
+        this->c = c;
+    }
+};
+
+int main() {
+    int v, e;
+    cin >> v >> e;
+
+    vector<Edge> edgeList;
+    vector<long long> dis(v + 1, LLONG_MAX);
+
+    for (int i = 0; i < e; i++) {
+        int a, b, c;
+        cin >> a >> b >> c;
+        edgeList.push_back(Edge(a, b, c));
+    }
+
+    int source;
+    cin >> source;
+
+    for (int i = 1; i <= v; i++) {
+        dis[i] = LLONG_MAX;
+    }
+
+    dis[source] = 0;
+
+    for (int i = 1; i < v; i++) {
+        for (auto ed : edgeList) {
+            int a = ed.a;
+            int b = ed.b;
+            int c = ed.c;
+
+            if (dis[a] != LLONG_MAX && dis[a] + c < dis[b]) {
+                dis[b] = dis[a] + c;
+            }
+        }
+    }
+
+    bool cycle = false;
+    for (auto ed : edgeList) {
+        int a = ed.a;
+        int b = ed.b;
+        int c = ed.c;
+
+        if (dis[a] != LLONG_MAX && dis[a] + c < dis[b]) {
+            cycle = true;
+            break;
+        }
+    }
+
+    if (cycle) {
+        cout << "Negative Cycle Detected\n";
+        return 0;
+    }
+
+    int q;
+    cin >> q;
+
+    while (q--) {
+        int dest;
+        cin >> dest;
+
+        if (dis[dest] == LLONG_MAX) {
+            cout << "Not Possible\n";
+        } else {
+            cout << dis[dest] << "\n";
+        }
+    }
+
+    return 0;
+}
+
+Q:Cycle of Edges
+
+
+#include<bits/stdc++.h>
+
+using namespace std;
+
+const int N=1e5 + 5;
+
+int parent[N];
+
+int group_size[N];
+
+void dsu_initialize(int n) {
+
+  for (int i = 0; i < n; i++)
+
+  {
+
+    parent[i] = -1;
+
+    group_size[i] = 1;
+
+  }
+
+}
+
+int dsu_find(int node)
+
+{
+
+  if (parent[node] == -1)
+
+    return node;
+
+  int leader = dsu_find(parent[node]);
+
+  parent[node] = leader;
+
+  return leader;
+
+}
+
+void dsu_union_by_size(int node1, int node2) {
+
+  int leaderA = dsu_find(node1);
+
+  int leaderB = dsu_find(node2);
+
+  if(group_size[leaderA] > group_size[leaderB]) {
+
+    parent[leaderB] = leaderA;
+
+    group_size[leaderA] += group_size[leaderB];
+
+  } else {
+
+    parent[leaderA] = leaderB;
+
+    group_size[leaderB] += group_size[leaderA];
+
+  }
+
+} 
+
+int main() 
+
+{
+
+    int n, e;
+
+    cin >> n >> e;
+
+    dsu_initialize(n);
+
+    int cycle = 0;
+
+    while (e--)
+
+    {
+
+      int a, b;
+
+      cin >> a >> b;
+
+      int leaderA = dsu_find(a);
+
+      int leaderB = dsu_find(b);
+
+      if(leaderA == leaderB) {
+
+        cycle++;
+
+      } else {
+
+        dsu_union_by_size(a, b);
+
+      }
+
+    }
+
+    cout << cycle << endl;
+
+    return 0;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
